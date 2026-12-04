@@ -1,16 +1,43 @@
-# React + Vite
+# Technadzor CRM
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Дипломный fullstack-проект для ведения продаж: клиенты, контакты и сделки в одном интерфейсе, с задачами для команды и отчётами по результатам.
 
-Currently, two official plugins are available:
+## Что умеет CRM
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Сделки:** список с фильтрами по стадии, статусу и ответственному, карточка сделки и экспорт списка в Excel.
+- **Клиенты и задачи:** учёт компаний и контактов, история взаимодействий и отдельный раздел задач.
+- **Отчётность:** дашборд KPI с графиками и отчёт «План / факт».
+- **Импорт данных:** загрузка подготовленных таблиц с предпросмотром и проверкой заголовков перед импортом.
 
-## React Compiler
+## Что опубликовано
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Здесь находится **веб-клиент** на React, JavaScript (JSX) и Vite. За маршрутизацию отвечает React Router, за графики — Recharts. В репозитории есть [экраны CRM](src/pages), [клиент REST API](src/api/client.js) и [тесты интерфейса](tests).
 
-## Expanding the ESLint configuration
+Серверная часть дипломного проекта написана на Django REST Framework и в этот репозиторий не входит. Для входа и работы с данными нужен запущенный API и учётная запись.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Локальный запуск
+
+Понадобятся Node.js 22.12 или новее и npm. Из корня репозитория:
+
+```cmd
+npm ci
+npm run dev
+```
+
+По умолчанию Vite открывает интерфейс по `http://localhost:5173`. Для подключения локального API создайте `.env.local`:
+
+```dotenv
+VITE_API_URL=/api
+VITE_BACKEND_URL=http://127.0.0.1:8000
+```
+
+`VITE_BACKEND_URL` задаёт адрес, на который Vite перенаправляет запросы `/api` в режиме разработки.
+
+## Сборка и тесты
+
+```cmd
+npm run build
+npm test
+```
+
+`npm test` запускает проверки экранов на Vitest с подменой API. В `tests/e2e` отдельно лежит сценарий Playwright для экрана импорта.
